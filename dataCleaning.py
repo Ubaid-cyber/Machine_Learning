@@ -94,11 +94,21 @@ for i in range(len(df["Age"])):
 print("\nColumns after Replace Nan with Median:")
 print(df["Age"])
 
+#Handle missing values in Embarked column
 
-   
+mode_embarked = df["Embarked"].mode()[0]
+df.fillna({col: mode_embarked}, inplace=True)
+
+print("\nColumns after Replace Nan with Mode:")
+print(df["Embarked"])
     
    
+print(df["Sex"].unique())
+print(df["Embarked"].unique())  
 
+print(df["Sex"].value_counts(normalize=True) * 100)
+
+print(df["Survived"].value_counts(normalize=True) * 100)
 
 
 
